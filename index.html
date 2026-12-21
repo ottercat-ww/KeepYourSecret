@@ -40,7 +40,25 @@
   .field textarea:focus{box-shadow:inset 0 0 0 1px var(--blue)}
   .field input::placeholder,.field textarea::placeholder{color:#b3b1aa}
   .field.full{grid-template-columns:1fr}
+  .field[hidden]{display:none}
+  .intro{padding:28px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8;color:#3a3936}
+  .intro .t{font-weight:700;font-size:18px;color:var(--ink);margin-bottom:8px}
+  .ask .no{font-size:11px;color:var(--blue);letter-spacing:.1em}
+  .ask .quote{margin-top:6px;font-size:15px;line-height:1.7;color:var(--mute);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .ask .q{display:block;margin-top:4px;font-weight:700;font-size:20px;line-height:1.5;word-break:keep-all}
+  .ask .q.why{font-weight:900;font-size:44px;line-height:1.2;color:var(--blue)}
+  .ask .guide{margin-top:8px;font-size:14px;line-height:1.7;color:#3a3936;word-break:keep-all}
+  .ask .ex{margin:10px 0 12px;font-size:14px}
+  .ask .ex summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;width:max-content;padding:4px 0}
+  .ask .ex p{margin-top:8px;padding:12px 16px;background:#eae9e3;line-height:1.8;word-break:keep-all}
+  .ask .ex p b{display:block;font-size:12px;color:var(--blue);margin-bottom:4px}
+  .field.ask textarea{min-height:120px;resize:none;overflow:hidden}
+  .field.ask #f1{min-height:58px}
+  .ask .next{margin-top:10px;width:100%}
   .hint{margin-top:8px;font-size:12px;color:var(--blue)}
+  .ask .ack{width:100%}
+  .ask textarea[hidden],.ask .ack[hidden],.ask .next[hidden],.field[hidden],.foot[hidden]{display:none}
+  .ask.in{animation:fade .7s ease both}
 
   .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;flex-wrap:wrap}
   .notice{font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.7}
@@ -135,25 +153,64 @@
   <header class="head">
     <div class="stamp">CONFIDENTIAL</div>
     <h1>비밀 수집서</h1>
-    <p>아래 항목을 사실대로 기록하십시오.<br>제출된 기록은 수정하거나 회수할 수 없습니다.</p>
+    <p>아래 항목을 사실대로 기록하시오.<br>제출된 기록은 수정하거나 회수할 수 없습니다.</p>
   </header>
 
   <form id="secretForm" novalidate autocomplete="off">
     <div class="field"><label class="label" for="f0"><span class="no">00</span><span class="kr">신청서</span><span class="en">APPLICATION</span></label><input id="f0" name="application" type="url" inputmode="url" placeholder="제출한 신청서 링크 (https://…)"></div>
-    <div class="field"><label class="label" for="f1"><span class="no">01</span><span class="kr">누가</span><span class="en">WHO</span></label><div><input id="f1" name="who" placeholder="본인의 이름"><p class="hint">반드시 본인의 이름을 기록하십시오.</p></div></div>
-    <div class="field"><label class="label" for="f2"><span class="no">02</span><span class="kr">언제</span><span class="en">WHEN</span></label><input id="f2" name="when" placeholder="예) 작년 겨울"></div>
-    <div class="field"><label class="label" for="f3"><span class="no">03</span><span class="kr">어디서</span><span class="en">WHERE</span></label><input id="f3" name="where" placeholder="예) 회사 옥상"></div>
-    <div class="field"><label class="label" for="f4"><span class="no">04</span><span class="kr">무엇을</span><span class="en">WHAT</span></label><input id="f4" name="what"></div>
-    <div class="field"><label class="label" for="f5"><span class="no">05</span><span class="kr">어떻게</span><span class="en">HOW</span></label><input id="f5" name="how"></div>
-    <div class="field"><label class="label" for="f6"><span class="no">06</span><span class="kr">왜</span><span class="en">WHY</span></label><input id="f6" name="why"></div>
-    <div class="field full"><label class="label" for="f7"><span class="no">07</span><span class="kr">서술</span><span class="en">STATEMENT</span></label><textarea id="f7" name="statement" placeholder="있었던 일을 자세히 서술하십시오."></textarea></div>
+    <div class="field"><label class="label" for="fw"><span class="no">00</span><span class="kr">이름</span><span class="en">NAME</span></label><div><input id="fw" name="who" data-name="이름" maxlength="100" placeholder="본인의 이름"><p class="hint">반드시 본인의 이름을 기록하시오. 이름은 공개됩니다.</p></div></div>
+    <div class="intro">
+      <p class="t">지금부터 심문을 시작합니다.</p>
+      <p>첫 질문에는 한 문장으로 답하시오. 이후의 답변은 길이에 제한을 두지 않습니다. 예문을 확인해야 답변할 수 있으며, 답변할 때마다 다음 질문이 주어집니다. 심문은 비밀의 근원이 드러날 때까지 계속됩니다.</p>
+    </div>
+
+    <div class="field full ask" id="q1"><div>
+      <span class="no">01</span>
+      <label class="q" for="f1">비밀을 한 문장으로 축약하시오.</label>
+      <p class="guide">인물이 숨기고 있는 사실을 반드시 한 문장으로 쓰시오. 문장을 꾸미는 것은 허용합니다.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>헨젤과 그레텔은 마녀를 구워 죽였다.</p><p><b>긴 답변</b>과자로 지은 집에서 살아 돌아온 가엾은 남매, 헨젤과 그레텔은 사실 눈이 어두운 노파를 산 채로 화덕에 밀어 넣고 빗장을 걸어 잠근 살인자다.</p></details>
+      <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
+      <textarea id="f1" name="a1" data-name="비밀" maxlength="300" rows="1" enterkeyhint="next" placeholder="한 문장으로 답하시오." hidden></textarea>
+      <button type="button" class="btn next" hidden>답변</button></div></div>
+    <div class="field full ask" id="q2" hidden><div>
+      <span class="no">02</span><p class="quote"></p>
+      <label class="q why" for="f2">왜?</label>
+      <p class="guide">그렇게 된 직접적인 이유를 쓰시오. 길이는 자유입니다.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>마녀가 헨젤을 잡아먹으려 했기 때문이다.</p><p><b>긴 답변</b>마녀는 헨젤을 우리에 가두고 살을 찌웠다. 아침마다 손가락을 내밀게 해 얼마나 통통해졌는지 만져보았고, 헨젤은 그때마다 뼈다귀를 대신 내밀었다. 더는 기다릴 수 없다며 마녀가 화덕에 불을 지핀 날, 그레텔은 화덕 안을 들여다보는 마녀의 등을 떠밀었다. 비명이 그칠 때까지 빗장을 놓지 않았다.</p></details>
+      <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
+      <textarea id="f2" name="a2" data-name="왜1" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
+      <button type="button" class="btn next" hidden>답변</button></div></div>
+    <div class="field full ask" id="q3" hidden><div>
+      <span class="no">03</span><p class="quote"></p>
+      <label class="q why" for="f3">왜?</label>
+      <p class="guide">그 이유는 어디에서 비롯되었습니까?</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>굶주린 남매가 마녀의 과자 집에 제 발로 들어갔기 때문이다.</p><p><b>긴 답변</b>사흘을 굶은 남매의 눈앞에 빵으로 벽을 쌓고 설탕으로 창을 낸 집이 나타났다. 수상하다는 생각은 했다. 그러나 손이 먼저 지붕을 뜯고 있었다. 문을 열고 나온 노파는 화를 내기는커녕 따뜻한 우유와 침대를 내주었고, 남매는 천국에 온 줄로만 알았다.</p></details>
+      <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
+      <textarea id="f3" name="a3" data-name="왜2" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
+      <button type="button" class="btn next" hidden>답변</button></div></div>
+    <div class="field full ask" id="q4" hidden><div>
+      <span class="no">04</span><p class="quote"></p>
+      <label class="q why" for="f4">왜?</label>
+      <p class="guide">아직 부족합니다. 그보다 앞서 있었던 일을 쓰시오.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>부모가 남매를 숲에 버렸기 때문이다.</p><p><b>긴 답변</b>처음 버려졌을 때는 헨젤이 떨어뜨려 둔 조약돌을 따라 집으로 돌아왔다. 두 번째에는 조약돌이 없어 빵 조각을 뿌렸는데, 새들이 모조리 쪼아 먹었다. 아버지는 금방 데리러 오겠다고 했다. 남매는 그 말이 거짓인 줄 알면서도 모닥불 옆에서 얌전히 기다렸다.</p></details>
+      <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
+      <textarea id="f4" name="a4" data-name="왜3" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
+      <button type="button" class="btn next" hidden>답변</button></div></div>
+    <div class="field full ask" id="q5" hidden><div>
+      <span class="no">05</span><p class="quote"></p>
+      <label class="q why" for="f5">왜?</label>
+      <p class="guide">마지막으로 묻겠습니다. 이 모든 일의 근원을 쓰시오.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>흉년이 들어 네 식구가 먹을 빵이 없었기 때문이다.</p><p><b>긴 답변</b>온 나라에 흉년이 들어 집에는 빵 반 덩이만 남았다. 새어머니는 아이들을 버리지 않으면 넷 다 굶어 죽는다고 했고, 아버지는 한참을 울다가 고개를 끄덕였다. 남매는 그날 밤 벽 너머로 모든 이야기를 들었다. 마녀의 보석을 안고 집에 돌아온 뒤에도, 그 사실을 들었다고는 끝내 말하지 않았다.</p></details>
+      <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
+      <textarea id="f5" name="a5" data-name="왜4" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
+      <button type="button" class="btn next" hidden>답변</button></div></div>
 
     <!-- 스팸 봇 방지용 숨김 칸 (사람에게는 보이지 않음) -->
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
     <div class="err-msg" id="errMsg" role="alert"></div>
-    <div class="foot">
-      <p class="notice">모든 항목은 필수입니다.<br>01 누가 항목에는 본인의 이름을 기록하십시오.</p>
+    <div class="foot" id="foot" hidden>
+      <p class="notice">모든 항목은 필수입니다.<br>심문이 종료되었습니다. 제출 전 답변을 검토하시오.</p>
       <button type="submit" class="btn">제출</button>
     </div>
   </form>
@@ -226,14 +283,20 @@
 
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (step5 <= 5) {
+      const ready = !$('#f' + step5).hidden;
+      $('#errMsg').textContent = ready ? '심문이 끝나지 않았습니다. 질문에 답하시오.' : '예문을 먼저 확인하시오.';
+      (ready ? $('#f' + step5) : $('#q' + step5 + ' .ack')).focus();
+      return;
+    }
     const empty = [...form.elements].filter(el => (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.name !== 'website' && !el.value.trim());
     if (empty.length) {
-      $('#errMsg').textContent = '기록되지 않은 항목이 있습니다.';
+      $('#errMsg').textContent = '기록되지 않은 항목이 있습니다: ' + empty.map(el => el.dataset.name || '신청서').join(', ');
       empty[0].focus();
       return;
     }
     if (!/^https?:\/\/\S+$/i.test($('#f0').value.trim())) {
-      $('#errMsg').textContent = '신청서 링크가 올바르지 않습니다. https:// 로 시작하는 주소를 입력하십시오.';
+      $('#errMsg').textContent = '신청서 링크가 올바르지 않습니다. https:// 로 시작하는 주소를 입력하시오.';
       $('#f0').focus();
       return;
     }
@@ -259,6 +322,50 @@
       startHorror();
     }
   });
+
+  /* ---------- 심문: 답할 때마다 다음 "왜?"가 나타남 ---------- */
+  const asks = [1, 2, 3, 4, 5].map(i => $('#f' + i));
+  const fit = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+  let step5 = 1;                                   // 지금 답할 차례인 질문 번호 (5까지 답하면 6)
+
+  function answer(i) {
+    const box = asks[i - 1];
+    if (!box.value.trim()) {
+      $('#errMsg').textContent = '답변을 거부할 수 없습니다.';
+      box.focus();
+      return;
+    }
+    $('#errMsg').textContent = '';
+    if (i !== step5) { if (asks[i]) asks[i].focus(); return; }
+    box.closest('.ask').querySelector('.next').hidden = true;
+    step5++;
+    const next = i < 5 ? $('#q' + (i + 1)) : $('#foot');
+    next.hidden = false;
+    if (i < 5) { next.classList.add('in'); next.querySelector('.ack').focus({ preventScroll: true }); }
+    next.scrollIntoView({ behavior: 'smooth', block: i < 5 ? 'start' : 'center' });
+  }
+
+  asks.forEach((box, k) => {
+    box.addEventListener('input', () => {
+      if (k === 0) box.value = box.value.replace(/\n/g, ' ');   // 첫 답변만 한 문장
+      fit(box);
+      const q = $('#q' + (k + 2));                 // 앞 답변을 다음 질문 위에 그대로 인용
+      if (q) q.querySelector('.quote').textContent = '“' + box.value.trim() + '”';
+    });
+    box.addEventListener('keydown', e => {
+      if (k === 0 && e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); answer(k + 1); }
+    });
+    const wrap = box.closest('.ask');
+    wrap.querySelector('.ack').addEventListener('click', e => {   // 예문을 확인해야 입력칸이 열림
+      e.currentTarget.hidden = true;
+      wrap.querySelector('.ex').open = false;
+      box.hidden = false;
+      wrap.querySelector('.next').hidden = false;
+      fit(box); box.focus();
+    });
+    wrap.querySelector('.next').addEventListener('click', () => answer(k + 1));
+  });
+  addEventListener('resize', () => asks.forEach(b => { if (b.offsetParent) fit(b); }));
 
   /* ---------- 구글 시트 전송 ---------- */
   let userId = '', payload = null, sending = Promise.resolve({ ok: false });
