@@ -153,7 +153,7 @@
   <header class="head">
     <div class="stamp">CONFIDENTIAL</div>
     <h1>비밀 수집서</h1>
-    <p>아래 항목을 사실대로 기록하시오.<br>제출된 기록은 수정하거나 회수할 수 없습니다.</p>
+    <p>아래 항목을 사실대로 기록하십시오.<br>제출된 기록은 수정하거나 회수할 수 없습니다.</p>
   </header>
 
   <form id="secretForm" novalidate autocomplete="off">
@@ -161,46 +161,46 @@
     <div class="field"><label class="label" for="fw"><span class="no">00</span><span class="kr">이름</span><span class="en">NAME</span></label><div><input id="fw" name="who" data-name="이름" maxlength="100" placeholder="본인의 이름"><p class="hint">반드시 본인의 이름을 기록하시오. 이름은 공개됩니다.</p></div></div>
     <div class="intro">
       <p class="t">지금부터 심문을 시작합니다.</p>
-      <p>첫 질문에는 한 문장으로 답하시오. 이후의 답변은 길이에 제한을 두지 않습니다. 예문을 확인해야 답변할 수 있으며, 답변할 때마다 다음 질문이 주어집니다. 심문은 비밀의 근원이 드러날 때까지 계속됩니다.</p>
+      <p>첫 질문에는 한 문장으로 답하십시오. 이후의 답변은 길이에 제한을 두지 않습니다. 예문을 확인해야 답변할 수 있으며, 답변할 때마다 다음 질문이 주어집니다. 심문은 비밀의 근원이 드러날 때까지 계속됩니다.</p>
     </div>
 
     <div class="field full ask" id="q1"><div>
       <span class="no">01</span>
-      <label class="q" for="f1">비밀을 한 문장으로 축약하시오.</label>
-      <p class="guide">인물이 숨기고 있는 사실을 반드시 한 문장으로 쓰시오. 문장을 꾸미는 것은 허용합니다.</p>
-      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>헨젤과 그레텔은 마녀를 구워 죽였다.</p><p><b>긴 답변</b>과자로 지은 집에서 살아 돌아온 가엾은 남매, 헨젤과 그레텔은 사실 눈이 어두운 노파를 산 채로 화덕에 밀어 넣고 빗장을 걸어 잠근 살인자다.</p></details>
+      <label class="q" for="f1">비밀을 한 문장으로 축약하십시오.</label>
+      <p class="guide">당신이 숨기고 있는 사실을 한 문장으로 요약하십시오.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>우리는 마녀를 구워 죽였다.</p><p><b>긴 답변</b>사람들에게 우리는 그저 숲을 빠져나온 아이들에 불과했지만, 사실 우리는 마녀를 화덕에 밀어넣어 죽여 살아돌아온 생존자이다.</p></details>
       <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
-      <textarea id="f1" name="a1" data-name="비밀" maxlength="300" rows="1" enterkeyhint="next" placeholder="한 문장으로 답하시오." hidden></textarea>
+      <textarea id="f1" name="a1" data-name="비밀" maxlength="300" rows="1" enterkeyhint="next" placeholder="오로지 한 문장." hidden></textarea>
       <button type="button" class="btn next" hidden>답변</button></div></div>
     <div class="field full ask" id="q2" hidden><div>
       <span class="no">02</span><p class="quote"></p>
       <label class="q why" for="f2">왜?</label>
-      <p class="guide">그렇게 된 직접적인 이유를 쓰시오. 길이는 자유입니다.</p>
-      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>마녀가 헨젤을 잡아먹으려 했기 때문이다.</p><p><b>긴 답변</b>마녀는 헨젤을 우리에 가두고 살을 찌웠다. 아침마다 손가락을 내밀게 해 얼마나 통통해졌는지 만져보았고, 헨젤은 그때마다 뼈다귀를 대신 내밀었다. 더는 기다릴 수 없다며 마녀가 화덕에 불을 지핀 날, 그레텔은 화덕 안을 들여다보는 마녀의 등을 떠밀었다. 비명이 그칠 때까지 빗장을 놓지 않았다.</p></details>
+      <p class="guide">그렇게 된 직접적인 이유를 작성하십시오. 길이는 자유입니다.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>마녀가 헨젤을 잡아먹으려 했기 때문이다. 어쩔 수 없는 일이었다.</p><p><b>긴 답변</b>마녀가 헨젤을 감금시키고 살을 찌워 먹으려 했기 때문이다. 마녀가 화덕에 불을 지쳤을 때, 나는 마녀의 등을 밀었고 비명이 그친 후에도 빗장을 한참동안 잡고있었다.</p></details>
       <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
-      <textarea id="f2" name="a2" data-name="왜1" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
+      <textarea id="f2" name="a2" data-name="왜1" maxlength="5000" rows="3" placeholder="답변을 서술하십시오." hidden></textarea>
       <button type="button" class="btn next" hidden>답변</button></div></div>
     <div class="field full ask" id="q3" hidden><div>
       <span class="no">03</span><p class="quote"></p>
       <label class="q why" for="f3">왜?</label>
       <p class="guide">그 이유는 어디에서 비롯되었습니까?</p>
-      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>굶주린 남매가 마녀의 과자 집에 제 발로 들어갔기 때문이다.</p><p><b>긴 답변</b>사흘을 굶은 남매의 눈앞에 빵으로 벽을 쌓고 설탕으로 창을 낸 집이 나타났다. 수상하다는 생각은 했다. 그러나 손이 먼저 지붕을 뜯고 있었다. 문을 열고 나온 노파는 화를 내기는커녕 따뜻한 우유와 침대를 내주었고, 남매는 천국에 온 줄로만 알았다.</p></details>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>우리가 마녀의 과자 집으로 들어갔기 때문이다. 하지만 우리는 정말 몰랐다, 그런 조악한 곳에서 누군가 살 것이라고는... 소리를 듣고 나온 집 주인은 화 한번 내지 않고 우리를 반겼다.</p><p><b>긴 답변</b>사흘을 굶은 채 숲을 서성이던 중, 눈 앞에 과자로 만들어진 집이 보인다면 과연 당신은 참을 수 있을까? 우리는 이성을 잃고 집을 뜯어먹었고, 그런 우리를 발견한 마녀는 우리에게 숙식을 제공했다. 은인을 만난 것이라 생각했다.</p></details>
       <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
       <textarea id="f3" name="a3" data-name="왜2" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
       <button type="button" class="btn next" hidden>답변</button></div></div>
     <div class="field full ask" id="q4" hidden><div>
       <span class="no">04</span><p class="quote"></p>
       <label class="q why" for="f4">왜?</label>
-      <p class="guide">아직 부족합니다. 그보다 앞서 있었던 일을 쓰시오.</p>
-      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>부모가 남매를 숲에 버렸기 때문이다.</p><p><b>긴 답변</b>처음 버려졌을 때는 헨젤이 떨어뜨려 둔 조약돌을 따라 집으로 돌아왔다. 두 번째에는 조약돌이 없어 빵 조각을 뿌렸는데, 새들이 모조리 쪼아 먹었다. 아버지는 금방 데리러 오겠다고 했다. 남매는 그 말이 거짓인 줄 알면서도 모닥불 옆에서 얌전히 기다렸다.</p></details>
+      <p class="guide">아직 부족합니다. 그보다 앞서 있었던 일을 작성하십시오.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>아버지와 새어머니가 우리를 숲에 버렸기 때문이다. 애초에 버리지만 않았어도 괜한 노파가 죽을 일은 없었을텐데!</p><p><b>긴 답변</b>아버지와 새어머니가 우리를 숲에 버렸으니까. 처음 버려졌을 때에는 헨젤이 떨어뜨려 둔 조약돌을 따라 집으로 돌아갔다. 그러나 두 번째에는 조약돌이 동이 나 빵 부스러기를 뿌렸고, 그것은 숲에 사는 작은 동물들의 간식거리가 되었다. 우리가 할 수 있는 것은 절망에 빠진 채 숲을 돌아다니는 것이었다. 씨발, 당신들이 우릴 버리지만 않았어도!</p></details>
       <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
       <textarea id="f4" name="a4" data-name="왜3" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
       <button type="button" class="btn next" hidden>답변</button></div></div>
     <div class="field full ask" id="q5" hidden><div>
       <span class="no">05</span><p class="quote"></p>
-      <label class="q why" for="f5">왜?</label>
-      <p class="guide">마지막으로 묻겠습니다. 이 모든 일의 근원을 쓰시오.</p>
-      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>흉년이 들어 네 식구가 먹을 빵이 없었기 때문이다.</p><p><b>긴 답변</b>온 나라에 흉년이 들어 집에는 빵 반 덩이만 남았다. 새어머니는 아이들을 버리지 않으면 넷 다 굶어 죽는다고 했고, 아버지는 한참을 울다가 고개를 끄덕였다. 남매는 그날 밤 벽 너머로 모든 이야기를 들었다. 마녀의 보석을 안고 집에 돌아온 뒤에도, 그 사실을 들었다고는 끝내 말하지 않았다.</p></details>
+      <label class="q" for="f5">이러한 일이 벌어진 것에 대한 당신의 감상은 어떻습니까?</label>
+      <p class="guide">마지막 질문 - 이 일에 대한 감정과 생각을 숨김없이 작성하십시오.</p>
+      <details class="ex" open><summary>예문 확인</summary><p><b>짧은 답변</b>후회하지 않는다. 그러나 개운하지 않다. 영원히 이 감정을 붙들고 살아야겠지...</p><p><b>긴 답변</b>이걸 순전히 우리 탓으로 돌릴 순 없어! 씨*, 열이 받지만 이미 벌어진 일이다. 후회는 없지만, 그렇다고 기쁘지도 않다. 나는 더 이상 화덕에 가까이 갈 수 없다. 그 마녀가 날 뒤에서 밀어버리기라도 할까 두렵다...</p></details>
       <button type="button" class="btn ghost ack">예문을 확인했습니다</button>
       <textarea id="f5" name="a5" data-name="왜4" maxlength="5000" rows="3" placeholder="답변을 서술하시오." hidden></textarea>
       <button type="button" class="btn next" hidden>답변</button></div></div>
@@ -210,7 +210,7 @@
 
     <div class="err-msg" id="errMsg" role="alert"></div>
     <div class="foot" id="foot" hidden>
-      <p class="notice">모든 항목은 필수입니다.<br>심문이 종료되었습니다. 제출 전 답변을 검토하시오.</p>
+      <p class="notice">모든 항목은 필수입니다.<br>심문이 종료되었습니다. 제출 전 답변을 검토하십시오.</p>
       <button type="submit" class="btn">제출</button>
     </div>
   </form>
