@@ -285,7 +285,7 @@
     e.preventDefault();
     if (step5 <= 5) {
       const ready = !$('#f' + step5).hidden;
-      $('#errMsg').textContent = ready ? '심문이 끝나지 않았습니다. 질문에 답하시오.' : '예문을 먼저 확인하시오.';
+      $('#errMsg').textContent = ready ? '심문이 끝나지 않았습니다. 질문에 답하십시오.' : '예문을 먼저 확인하십시오.';
       (ready ? $('#f' + step5) : $('#q' + step5 + ' .ack')).focus();
       return;
     }
